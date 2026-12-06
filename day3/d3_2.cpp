@@ -25,7 +25,6 @@ struct Coord {
 
 int main() {
     std::fstream file("./d3.txt", std::ios::in);
-
     std::vector<std::vector<char>> input;
 
     char ch;
@@ -48,14 +47,18 @@ int main() {
     long long square_ct = 0;
     const std::size_t height{input.size()}, width{input[0].size()};
     for (std::size_t gap = 1; gap < height; gap++) {
-        for (std::size_t y = 0; y + gap < height; y++) {
-            for (std::size_t x = 0; x + gap < width; x++) {
-                Coord tl {.x=x, .y=y};
-                Coord tr {.x=x + gap,.y=y};
-                Coord bl {.x=x, .y=y + gap};
-                Coord br {.x=x + gap, .y=y + gap};
+        // your spin is based ongap size. if gap is one spin 1 if gap 2 spin 2
+        for (std::size_t k = 0; k < gap; k++) {
+            for (std::size_t y = 0; y + gap < height; y++) {
+                for (std::size_t x = 0; x + gap < width; x++) {
+                    
+                    Coord tl {.x=x, .y=y + k}; // top left move down
+                    Coord tr {.x=x + gap - k,.y=y}; // top right move left
+                    Coord bl {.x=x + k, .y=y + gap}; // bottom left move right
+                    Coord br {.x=x + gap, .y=y + gap - k}; // bottom right move up
 
-                if (access(tl) == '#' && access(tr) == '#' && access(bl) == '#' && access(br) == '#') square_ct++;
+                    if (access(tl) == '#' && access(tr) == '#' && access(bl) == '#' && access(br) == '#') square_ct++;
+                }
             }
         }
     }
