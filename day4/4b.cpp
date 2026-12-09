@@ -11,8 +11,7 @@ int main() {
 
     const int num_chars = static_cast<int>(line.size());
 
-    int k = 1;
-    for (; k <= num_chars; k++) {
+    for (int k = 1; k <= num_chars; k++) {
         std::vector<char> window(k, '?');
         bool fail = false;
         const int num_subdivisions = num_chars / k;
